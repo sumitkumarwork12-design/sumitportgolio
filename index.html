@@ -1,1 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <title>Sumit Kumar — Portfolio</title>
+    <meta name="description" content="Portfolio website of Sumit Kumar, B.Tech CSE (AI/ML) student. Projects, skills, resume and contact." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧠</text></svg>">
+
+    <!-- Tailwind CSS CDN (no build step) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind custom config (optional fine-tuning)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        soft: '0 10px 25px -10px rgb(0 0 0 / 0.15)'
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+    <!-- Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Gradient text utility */
+        .text-gradient {
+            background: linear-gradient(90deg, #06b6d4, #6366f1, #22c55e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+
+<body class="font-display antialiased bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+    <!-- ===== Navigation ===== -->
+    <header class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/60 bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/60 dark:border-slate-800">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+            <a href="#home" class="flex items-center gap-2 font-extrabold tracking-tight text-xl">
+                <span class="inline-block w-8 h-8 grid place-items-center rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-500 text-white shadow-soft">S</span>
+                <span>Sumit Kumar</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6 text-[15px]">
+                <a href="#about" class="hover:text-cyan-600">About</a>
+                <a href="#skills" class="hover:text-cyan-600">Skills</a>
+                <a href="#projects" class="hover:text-cyan-600">Projects</a>
+                <a href="#experience" class="hover:text-cyan-600">Experience</a>
+                <a href="#contact" class="hover:text-cyan-600">Contact</a>
+                <button id="themeToggle" class="ml-2 rounded-xl px-3 py-2 text-sm border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle dark mode">🌙</button>
+            </div>
+
+            <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-slate-300 dark:border-slate-700">☰</button>
+        </nav>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="md:hidden hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-2 text-[15px]">
+                <a href="#about" class="py-2">About</a>
+                <a href="#skills" class="py-2">Skills</a>
+                <a href="#projects" class="py-2">Projects</a>
+                <a href="#experience" class="py-2">Experience</a>
+                <a href="#contact" class="py-2">Contact</a>
+                <button id="themeToggleMobile" class="mt-2 rounded-xl px-3 py-2 text-left border border-slate-300 dark:border-slate-700">🌙 Toggle Dark Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Hero / Home ===== -->
+    <section id="home" class="relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-cyan-50 via-white to-white dark:from-cyan-950/20 dark:via-slate-950 dark:to-slate-950 -z-10"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <p class="text-sm font-semibold tracking-wider uppercase text-cyan-600">B.Tech CSE (AI/ML) Student</p>
+                    <h1 class="mt-3 text-4xl sm:text-5xl font-extrabold leading-tight">
+                        Hi, I'm <span class="text-gradient">Sumit Kumar</span> 👋
+                    </h1>
+                    <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">
+                        I love building intelligent applications with Python, machine learning and modern web technologies. I'm currently exploring computer vision, NLP, and scalable MLOps.
+                    </p>
+                    <div class="mt-6 flex flex-wrap items-center gap-3">
+                        <a href="#projects" class="inline-flex items-center gap-2 rounded-2xl bg-cyan-600 px-5 py-3 font-semibold text-white shadow-soft hover:translate-y-[-1px] transition-transform">View Projects →</a>
+                        <a href="#contact" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 dark:border-slate-700 px-5 py-3 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Contact Me</a>
+                        <a href="#" class="inline-flex items-center gap-2 rounded-2xl border border-cyan-300 px-5 py-3 font-semibold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50/50">
+                            <span>Download Resume</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v3.75a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 18v-3.75m3 0L12 18m0 0l4.5-3.75M12 18V3" />
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="mt-6 flex items-center gap-4 text-slate-500">
+                        <a href="https://github.com/" target="_blank" class="hover:text-slate-700 dark:hover:text-slate-200" aria-label="GitHub">🐙 GitHub</a>
+                        <a href="https://www.linkedin.com/" target="_blank" class="hover:text-slate-700 dark:hover:text-slate-200" aria-label="LinkedIn">💼 LinkedIn</a>
+                        <a href="mailto:youremail@example.com" class="hover:text-slate-700 dark:hover:text-slate-200" aria-label="Email">✉️ Email</a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="relative aspect-square max-w-sm mx-auto rounded-3xl overflow-hidden shadow-soft ring-1 ring-slate-900/5 bg-gradient-to-br from-slate-200 to-slate-50 dark:from-slate-800 dark:to-slate-700">
+                        <!-- Placeholder avatar / illustration -->
+                        <div class="absolute inset-0 grid place-items-center">
+                            <div class="text-center">
+                                <div class="text-7xl">🤖</div>
+                                <p class="mt-2 text-sm text-slate-500">AI/ML • Python • Web</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 grid grid-cols-3 gap-3 text-sm">
+                        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-center"><span class="block text-xl font-bold">15+</span> mini projects</div>
+                        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-center"><span class="block text-xl font-bold">5</span> ML models</div>
+                        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-center"><span class="block text-xl font-bold">3</span> hackathons</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10">
+                <div>
+                    <h2 class="text-2xl font-extrabold">About Me</h2>
+                    <p class="mt-2 text-slate-500">Who I am and what I enjoy.</p>
+                </div>
+                <div class="md:col-span-2 text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <p>
+                        I'm a B.Tech CSE (AI/ML) student passionate about transforming data into practical solutions. My interests span computer vision, NLP, and edge AI for smart cities. I enjoy turning ideas into prototypes and polishing them into usable products.
+                    </p>
+                    <p class="mt-4">
+                        Beyond code, I like mentoring peers, reading research summaries, and designing clean UIs. I'm currently seeking opportunities for internships and collaborative projects.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-end justify-between gap-6 flex-wrap">
+                <div>
+                    <h2 class="text-2xl font-extrabold">Skills</h2>
+                    <p class="mt-2 text-slate-500">Tools & technologies I work with</p>
+                </div>
+                <div class="text-sm text-slate-500">*Comfort levels vary from learning → advanced</div>
+            </div>
+
+            <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card -->
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900">
+                    <h3 class="font-bold">AI / Machine Learning</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                        <li>Python, NumPy, Pandas, Scikit-learn</li>
+                        <li>TensorFlow / Keras, PyTorch (basics)</li>
+                        <li>Computer Vision, CNNs, Transfer Learning</li>
+                        <li>NLP: embeddings, classification</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900">
+                    <h3 class="font-bold">Web Development</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                        <li>HTML5, CSS3, JavaScript (ES6)</li>
+                        <li>Responsive UI, Tailwind CSS</li>
+                        <li>APIs, JSON, basic Express/Flask</li>
+                        <li>Git & GitHub workflow</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900">
+                    <h3 class="font-bold">Data & Tools</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                        <li>Jupyter, Google Colab</li>
+                        <li>SQL (basics), Excel</li>
+                        <li>Matplotlib, Plotly (basics)</li>
+                        <li>Linux shell, VS Code</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- badges -->
+            <div class="mt-8 flex flex-wrap gap-2 text-sm">
+                <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyan-700 ring-1 ring-cyan-200">Python</span>
+                <span class="px-3 py-1 rounded-full bg-violet-50 text-violet-700 ring-1 ring-violet-200">TensorFlow</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">Pandas</span>
+                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 ring-1 ring-slate-200">HTML</span>
+                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 ring-1 ring-slate-200">CSS</span>
+                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 ring-1 ring-slate-200">JavaScript</span>
+                <span class="px-3 py-1 rounded-full bg-fuchsia-50 text-fuchsia-700 ring-1 ring-fuchsia-200">NLP</span>
+                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 ring-1 ring-amber-200">MLOps (learning)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-end justify-between gap-6 flex-wrap">
+                <div>
+                    <h2 class="text-2xl font-extrabold">Projects</h2>
+                    <p class="mt-2 text-slate-500">A selection of things I've built</p>
+                </div>
+                <a href="#" class="text-sm font-semibold text-cyan-700 hover:underline">View GitHub →</a>
+            </div>
+
+            <div class="mt-8 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Project Card 1 -->
+                <article class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-soft transition-shadow">
+                    <div class="aspect-[16/9] bg-gradient-to-br from-cyan-100 to-indigo-100 dark:from-cyan-900/40 dark:to-indigo-900/40 grid place-items-center">
+                        <span class="text-5xl">🚗</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg">Traffic Sign Classifier</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">CNN-based classification of traffic signs using transfer learning; achieves strong accuracy on benchmark dataset. Includes data augmentation and Grad-CAM visualizations.</p>
+                        <div class="mt-4 flex items-center justify-between text-sm">
+                            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">TensorFlow</span>
+                            <a class="font-semibold text-cyan-700 hover:underline" href="#">Repo →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 2 -->
+                <article class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-soft transition-shadow">
+                    <div class="aspect-[16/9] bg-gradient-to-br from-emerald-100 to-cyan-100 dark:from-emerald-900/40 dark:to-cyan-900/40 grid place-items-center">
+                        <span class="text-5xl">💡</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg">Smart Adaptive IoT Street Light</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Automated street lighting system with sensors to detect vehicles and adjust brightness. Built with microcontroller, sensor fusion, and a simple monitoring web app.</p>
+                        <div class="mt-4 flex items-center justify-between text-sm">
+                            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">IoT • Flask</span>
+                            <a class="font-semibold text-cyan-700 hover:underline" href="#">Case Study →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 3 -->
+                <article class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-soft transition-shadow">
+                    <div class="aspect-[16/9] bg-gradient-to-br from-amber-100 to-fuchsia-100 dark:from-amber-900/40 dark:to-fuchsia-900/40 grid place-items-center">
+                        <span class="text-5xl">🕸️</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg">This Portfolio Website</h3>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Responsive, accessible portfolio built with semantic HTML & Tailwind. Includes dark mode, smooth scrolling, and a contact form.</p>
+                        <div class="mt-4 flex items-center justify-between text-sm">
+                            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">HTML • Tailwind</span>
+                            <a class="font-semibold text-cyan-700 hover:underline" href="#">Live Demo →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Experience / Education ===== -->
+    <section id="experience" class="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10">
+                <div>
+                    <h2 class="text-2xl font-extrabold">Experience & Education</h2>
+                    <p class="mt-2 text-slate-500">What I've done so far</p>
+                </div>
+                <ol class="md:col-span-2 relative border-s-2 border-slate-200 dark:border-slate-800 ps-6">
+                    <li class="mb-10">
+                        <div class="absolute -left-3 top-1.5 w-5 h-5 rounded-full bg-cyan-500 ring-4 ring-cyan-100 dark:ring-cyan-900"></div>
+                        <h3 class="font-semibold">B.Tech — Computer Science & Engineering (AI/ML)</h3>
+                        <p class="text-sm text-slate-500">2024 — Present</p>
+                        <p class="mt-2 text-slate-700 dark:text-slate-300">Coursework: Data Structures, DBMS, Probability & Statistics, ML, DL, Computer Vision, NLP.</p>
+                    </li>
+                    <li class="mb-10">
+                        <div class="absolute -left-3 top-1.5 w-5 h-5 rounded-full bg-indigo-500 ring-4 ring-indigo-100 dark:ring-indigo-900"></div>
+                        <h3 class="font-semibold">Open Source & Hackathons</h3>
+                        <p class="text-sm text-slate-500">2023 — Present</p>
+                        <p class="mt-2 text-slate-700 dark:text-slate-300">Participated in community projects; contributed bug fixes and documentation; built quick prototypes for problem statements.</p>
+                    </li>
+                    <li>
+                        <div class="absolute -left-3 top-1.5 w-5 h-5 rounded-full bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-900"></div>
+                        <h3 class="font-semibold">Freelance / Personal Projects</h3>
+                        <p class="text-sm text-slate-500">Ongoing</p>
+                        <p class="mt-2 text-slate-700 dark:text-slate-300">Prototyping ML models and web apps; learning MLOps and deployment workflows on cloud.</p>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Certifications ===== -->
+    <section class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-extrabold">Certifications</h2>
+            <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900">
+                    <div class="text-sm text-slate-500">2025</div>
+                    <div class="font-semibold">Machine Learning Specialization</div>
+                    <div class="text-sm text-slate-500">Coursera (placeholder)</div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900">
+                    <div class="text-sm text-slate-500">2024</div>
+                    <div class="font-semibold">Python for Data Science</div>
+                    <div class="text-sm text-slate-500">(placeholder)</div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900">
+                    <div class="text-sm text-slate-500">2024</div>
+                    <div class="font-semibold">Web Development Bootcamp</div>
+                    <div class="text-sm text-slate-500">(placeholder)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-10">
+                <div>
+                    <h2 class="text-2xl font-extrabold">Get in Touch</h2>
+                    <p class="mt-2 text-slate-500">Have an opportunity or question? Let's talk!</p>
+                    <div class="mt-6 space-y-3 text-sm">
+                        <a class="block" href="mailto:youremail@example.com">✉️ youremail@example.com</a>
+                        <a class="block" href="https://github.com/" target="_blank">🐙 github.com/your-username</a>
+                        <a class="block" href="https://www.linkedin.com/" target="_blank">💼 linkedin.com/in/your-username</a>
+                    </div>
+                </div>
+                <form class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-slate-900" onsubmit="event.preventDefault(); alert('Thanks! This demo form does not send emails.');">
+                    <label class="block text-sm font-medium" for="name">Name</label>
+                    <input id="name" type="text" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" placeholder="Your name" required>
+
+                    <label class="block text-sm font-medium mt-4" for="email">Email</label>
+                    <input id="email" type="email" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" placeholder="you@example.com" required>
+
+                    <label class="block text-sm font-medium mt-4" for="message">Message</label>
+                    <textarea id="message" rows="4" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" placeholder="Say hello..." required></textarea>
+
+                    <button type="submit" class="mt-5 w-full rounded-2xl bg-cyan-600 px-5 py-3 font-semibold text-white shadow-soft">Send Message</button>
+                    <p class="mt-3 text-xs text-slate-500">*This is a front-end only demo form.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>© <span id="year"></span> Sumit Kumar. All rights reserved.</div>
+            <div class="flex items-center gap-4">
+                <a href="#home" class="hover:underline">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Scripts ===== -->
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Theme toggle with localStorage
+        const root = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeToggleMobile = document.getElementById('themeToggleMobile');
+
+        function setTheme(dark) {
+            if (dark) {
+                root.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                if (themeToggle) themeToggle.textContent = '☀️';
+                if (themeToggleMobile) themeToggleMobile.textContent = '☀️ Toggle Light Mode';
+            } else {
+                root.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                if (themeToggle) themeToggle.textContent = '🌙';
+                if (themeToggleMobile) themeToggleMobile.textContent = '🌙 Toggle Dark Mode';
+            }
+        }
+
+        // Initialize theme from storage or prefers-color-scheme
+        (function initTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved) setTheme(saved === 'dark');
+            else setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);
+        })();
+
+        themeToggle?.addEventListener('click', () => setTheme(!root.classList.contains('dark')));
+        themeToggleMobile?.addEventListener('click', () => setTheme(!root.classList.contains('dark')));
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // Highlight active nav link on scroll
+        const sections = ['about', 'skills', 'projects', 'experience', 'contact'].map(id => document.getElementById(id));
+        const links = Array.from(document.querySelectorAll('header a[href^="#"]'));
+
+        function onScroll() {
+            const fromTop = window.scrollY + 80;
+            for (const sec of sections) {
+                if (!sec) continue;
+                const top = sec.offsetTop,
+                    bottom = top + sec.offsetHeight;
+                const active = fromTop >= top && fromTop < bottom;
+                links.forEach(a => {
+                    if (a.getAttribute('href') === `#${sec.id}`) {
+                        a.classList.toggle('text-cyan-600', active);
+                        a.classList.toggle('font-semibold', active);
+                    }
+                })
+            }
+        }
+        window.addEventListener('scroll', onScroll, {
+            passive: true
+        });
+    </script>
+</body>
+
+</html>
